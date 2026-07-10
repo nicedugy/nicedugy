@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BCS-YOLO 실험 진행 발표 자료" />
+  <title>BCS-YOLO | Experiment Review</title>
+  <style>
+    :root { --ink:#19211f; --muted:#61706a; --paper:#f5f3ed; --soft:#e7e8e0; --line:#ccd2c9; --pine:#174c3e; --lime:#bddb65; --orange:#e87846; --red:#b74432; --white:#fffefa; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#202925; color:var(--ink); font-family:Arial, "Malgun Gothic", sans-serif; }
+    .deck { width:1920px; height:1080px; transform-origin:top left; background:var(--paper); overflow:hidden; }
+    .slide { height:1080px; width:1920px; display:none; position:relative; padding:92px 120px 84px; }
+    .slide.active { display:flex; flex-direction:column; }
+    .eyebrow { font:700 20px/1.2 ui-monospace, Consolas, monospace; letter-spacing:.1em; color:var(--pine); text-transform:uppercase; }
+    h1,h2,h3,p { margin:0; } h1 { font-size:92px; line-height:.99; letter-spacing:-.065em; max-width:1280px; } h2 { font-size:62px; line-height:1.05; letter-spacing:-.045em; max-width:1500px; } h3 { font-size:27px; line-height:1.15; letter-spacing:-.02em; } p,li,td,th { font-size:24px; line-height:1.42; }
+    .sub { margin-top:28px; font-size:31px; max-width:900px; color:var(--muted); } .meta { margin-top:auto; display:flex; gap:30px; color:var(--muted); font-size:20px; }
+    .num { position:absolute; right:120px; bottom:68px; font:700 18px ui-monospace,Consolas,monospace; color:var(--muted); }
+    .title { background:var(--pine); color:var(--white); padding:112px 130px; } .title .eyebrow { color:var(--lime); } .title h1 { font-size:112px; max-width:1360px; } .title .sub { color:#d6e2d9; max-width:820px; } .title .meta { color:#d6e2d9; }
+    .accent-line { width:92px; height:12px; margin:34px 0; background:var(--lime); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; margin-top:60px; } .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:54px; }
+    .panel { border-top:5px solid var(--pine); padding-top:22px; } .panel p { margin-top:13px; color:var(--muted); } .panel strong { color:var(--ink); }
+    .quote { margin-top:70px; max-width:1380px; font-size:53px; line-height:1.18; letter-spacing:-.04em; } .quote em { color:var(--pine); font-style:normal; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:56px; } .kpi { background:var(--white); min-height:205px; padding:29px; } .kpi b { display:block; font-size:55px; line-height:1; letter-spacing:-.05em; color:var(--pine); margin-top:17px; } .kpi span { font-size:21px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin-top:48px; } th { text-align:left; color:var(--muted); font-weight:700; border-bottom:2px solid var(--ink); padding:12px 12px 16px; } td { padding:19px 12px; border-bottom:1px solid var(--line); vertical-align:middle; } tr.best { background:#e6efc7; } .good { color:var(--pine); font-weight:700; } .warn { color:var(--red); font-weight:700; }
+    .bars { margin-top:50px; display:grid; gap:25px; } .barrow { display:grid; grid-template-columns:250px 1fr 130px; gap:22px; align-items:center; } .bar { height:37px; background:var(--soft); overflow:hidden; } .bar i { height:100%; display:block; background:var(--pine); } .barrow b { font-size:25px; }
+    .steps { margin-top:56px; display:grid; grid-template-columns:repeat(4,1fr); gap:0; } .step { min-height:260px; padding:26px 28px; border-left:1px solid var(--line); } .step:first-child { border-left:0; } .step b { display:block; color:var(--pine); font:700 19px ui-monospace,Consolas,monospace; margin-bottom:36px; } .step p { font-size:27px; line-height:1.25; }
+    .decision { margin-top:62px; display:grid; grid-template-columns:1.15fr .85fr; border:2px solid var(--pine); } .decision > div { padding:46px; } .decision .main { background:var(--pine); color:var(--white); } .decision .main p { font-size:42px; line-height:1.18; letter-spacing:-.035em; } .decision .side p { margin-top:17px; color:var(--muted); }
+    .footnote { position:absolute; left:120px; bottom:70px; color:var(--muted); font-size:17px; max-width:1400px; }
+    .controls { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); display:flex; align-items:center; gap:10px; z-index:10; padding:8px 12px; background:rgba(15,25,21,.86); border-radius:999px; color:#fff; font:14px ui-monospace,Consolas,monospace; opacity:.25; transition:.2s; } .controls:hover,.controls:focus-within { opacity:1; } button { width:36px; height:30px; border:0; border-radius:6px; background:#dce8d0; color:#173b31; cursor:pointer; font-weight:800; }
+    @media print { html,body { overflow:visible; background:#fff; } .deck { transform:none!important; width:1920px; height:auto; } .slide { display:flex!important; page-break-after:always; } .controls { display:none; } }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <section class="slide title active">
+      <div class="eyebrow">BCS-YOLO / Experiment Review</div><div class="accent-line"></div>
+      <h1>BCS detection과 ordinal scoring을 위한 구조·KD 실험</h1>
+      <p class="sub">현재 정본 결과, 구조 기여, 비채택 후보 및 다음 검증 게이트</p>
+      <div class="meta"><span>2026.07.10 KST</span><span>nicedugy × Hermes</span><span>paper-scale experiments</span></div><div class="num">01 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">01 / Executive summary</div><h2>현재 대표 student는<br><span style="color:var(--pine)">CWD KD α=0.001</span>입니다.</h2>
+      <p class="quote">baseline 대비 검출·ordinal 지표·FP/FN을 모두 개선했습니다. <em>C2fEMA는 구조 개선 근거</em>로 유지하고, C2fStarEMA는 150ep 결과 전까지 보류합니다.</p>
+      <div class="three"><div class="panel"><h3>채택</h3><p><strong>KD α=0.001</strong><br>최강 student / canonical</p></div><div class="panel"><h3>구조 기여</h3><p><strong>C2fEMA bop150</strong><br>baseline 대비 일관된 개선</p></div><div class="panel"><h3>비채택·보류</h3><p>SSLDH Stage 3 비채택<br>C2fStarEMA 150ep 검증 중</p></div></div><div class="num">02 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">02 / Evaluation discipline</div><h2>같은 기준에서만<br>정본 순위를 판단합니다.</h2>
+      <div class="two"><div><h3>목적</h3><p class="sub" style="margin-top:14px">YOLOv8 기반 BCS detection/ordinal scoring에서 구조 변경과 KD가 실제 개선을 만드는지 검증합니다.</p></div><div><h3>공통 검증 조건</h3><p class="sub" style="margin-top:14px">val 6,265장 · conf=0.25 · IoU=0.5<br>x-scale historical 결과는 paper-scale 정본과 분리</p></div></div>
+      <div class="steps"><div class="step"><b>METRICS</b><p>mAP50<br>mAP50–95<br>BCS MAE</p></div><div class="step"><b>ORDINAL</b><p>Exact accuracy<br>±0.25 accuracy</p></div><div class="step"><b>ERRORS</b><p>False positive<br>False negative</p></div><div class="step"><b>GATE</b><p>smoke → subset → fair comparison → 150ep</p></div></div><div class="num">03 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">03 / Canonical comparison</div><h2>paper-scale 정본 비교</h2>
+      <table><thead><tr><th>Model</th><th>mAP50</th><th>mAP50–95</th><th>BCS MAE ↓</th><th>Exact acc ↑</th><th>FP ↓</th><th>FN ↓</th><th>판정</th></tr></thead><tbody>
+      <tr><td>baseline BOP</td><td>.8549</td><td>.6190</td><td>.0675</td><td>76.22%</td><td>683</td><td>16</td><td>기준선</td></tr>
+      <tr><td>C2fEMA bop150</td><td>.8963</td><td>.6527</td><td>.0581</td><td>80.38%</td><td>713</td><td>15</td><td>구조 개선</td></tr>
+      <tr class="best"><td><strong>KD α=0.001</strong></td><td><strong>.9264</strong></td><td><strong>.6849</strong></td><td><strong>.0449</strong></td><td><strong>85.10%</strong></td><td><strong>536</strong></td><td><strong>12</strong></td><td><strong>strongest student</strong></td></tr>
+      <tr><td>teacher</td><td>.9475</td><td>.7164</td><td>.0318</td><td>89.14%</td><td>378</td><td>6</td><td>upper bound</td></tr></tbody></table>
+      <p class="footnote">모든 결과는 동일 val split / conf / IoU 기준입니다.</p><div class="num">04 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">04 / KD impact</div><h2>KD α=0.001의 개선 폭</h2>
+      <div class="kpis"><div class="kpi"><span>mAP50</span><b>+0.0715</b><span>vs. baseline</span></div><div class="kpi"><span>mAP50–95</span><b>+0.0659</b><span>vs. baseline</span></div><div class="kpi"><span>BCS MAE</span><b>−0.0226</b><span>낮을수록 우수</span></div><div class="kpi"><span>Exact accuracy</span><b>+8.88%p</b><span>vs. baseline</span></div></div>
+      <div class="bars"><div class="barrow"><b>mAP50</b><div class="bar"><i style="width:92.64%"></i></div><strong>.9264</strong></div><div class="barrow"><b>Exact accuracy</b><div class="bar"><i style="width:85.10%"></i></div><strong>85.10%</strong></div><div class="barrow"><b>FP reduction</b><div class="bar"><i style="width:21.5%; background:var(--orange)"></i></div><strong>−147</strong></div></div><div class="num">05 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">05 / Structural contribution</div><h2>C2fEMA는 구조 변경의<br>유효성을 보였습니다.</h2>
+      <div class="kpis"><div class="kpi"><span>mAP50</span><b>+0.0414</b><span>vs. baseline</span></div><div class="kpi"><span>mAP50–95</span><b>+0.0337</b><span>vs. baseline</span></div><div class="kpi"><span>BCS MAE</span><b>−0.0094</b><span>vs. baseline</span></div><div class="kpi"><span>Exact accuracy</span><b>+4.16%p</b><span>vs. baseline</span></div></div>
+      <div class="decision"><div class="main"><h3 style="color:var(--lime);margin-bottom:20px">해석</h3><p>“C2fEMA의 baseline 개선”과 “CWD KD의 최종 student 성능”을 하나로 섞지 않고 분리해 제시합니다.</p></div><div class="side"><h3>왜 대표 student가 아닌가</h3><p>KD보다 FP가 177개 더 많고, 주요 검출·ordinal 지표도 낮습니다.</p></div></div><div class="num">06 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">06 / Excluded candidate</div><h2>SSLDH Stage 3는<br><span class="warn">비채택</span>입니다.</h2>
+      <div class="two"><div class="panel"><h3>관측된 결과</h3><p>mAP50 <strong>.8435</strong> (baseline .8549)<br>BCS MAE <strong>.0707</strong> (baseline .0675)<br>FP 692 / FN 16</p></div><div class="panel"><h3>구조 감사</h3><p>사용 구현은 <strong>Detect-compatible lite stub</strong>입니다. 논문 핵심인 single-level fusion, GN_Conv, FC gating, Scale layer가 구현되어 있지 않습니다.</p></div></div>
+      <p class="quote" style="font-size:43px">따라서 이 결과는 <em>논문 SSLDH 자체의 실패</em>가 아니라, faithful하지 않은 lite stub을 KD 없이 평가한 결과로 한정합니다.</p><div class="num">07 / 09</div>
+    </section>
+    <section class="slide">
+      <div class="eyebrow">07 / Candidate under validation</div><h2>C2fStarEMA: 50ep에서는<br>작지만 일관된 개선</h2>
+      <table><thead><tr><th>조건</th><th>mAP50</th><th>mAP50–95</th><th>BCS MAE ↓</th><th>±0.25 acc ↑</th><th>판단</th></tr></thead><tbody><tr><td>C2fStarEMA fair50</td><td>.7244</td><td>.5063</td><td>.1049</td><td>.9533</td><td class="good">baseline 대비 근소 우세</td></tr><tr><td>동일 fair50 baseline</td><td>.7172</td><td>.4989</td><td>.1055</td><td>—</td><td>비교 기준</td></tr></tbody></table>
+      <div class="decision"><div class="main"><h3 style="color:var(--lime);margin-bottom:20px">현재 상태</h3><p>150ep BOP-style 검증을 실행 중입니다.</p></div><div class="side"><h3>승격 보류</h3><p>KD/C2fEMA 150ep 정본과 경쟁 가능한지는 아직 증명되지 않았고, FN 등 일부 BCS 지표도 혼재되어 있습니다.</p></div></div><div class="num">08 / 09</div>
+    </section>
+    <section class="slide title">
+      <div class="eyebrow">08 / Recommendation</div><div class="accent-line"></div><h1>정본은 유지하고,<br>검증은 끝까지 합니다.</h1>
+      <div class="three" style="margin-top:60px"><div class="panel" style="border-color:var(--lime)"><h3>대표 student</h3><p style="color:#d6e2d9"><strong style="color:#fff">KD α=0.001</strong><br>canonical 유지</p></div><div class="panel" style="border-color:var(--lime)"><h3>구조 기여</h3><p style="color:#d6e2d9"><strong style="color:#fff">C2fEMA bop150</strong><br>채택</p></div><div class="panel" style="border-color:var(--lime)"><h3>다음 게이트</h3><p style="color:#d6e2d9">C2fStarEMA 150ep 완료 후 동일 BCS metric으로 비교</p></div></div>
+      <div class="meta"><span>기준 보고서: BCS_Experiment_Progress_Report_2026-07-10</span></div><div class="num">09 / 09</div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="슬라이드 제어"><button id="prev" aria-label="이전">←</button><span id="count">1 / 9</span><button id="next" aria-label="다음">→</button></nav>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')], deck=document.getElementById('deck'), count=document.getElementById('count');
+    let i=Math.min(+localStorage.getItem('bcs-deck-slide')||0,slides.length-1);
+    function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); deck.style.transform=`scale(${s})`; }
+    function show(n){ i=(n+slides.length)%slides.length; slides.forEach((s,x)=>s.classList.toggle('active',x===i)); count.textContent=`${i+1} / ${slides.length}`; localStorage.setItem('bcs-deck-slide',i); }
+    document.getElementById('prev').onclick=()=>show(i-1); document.getElementById('next').onclick=()=>show(i+1);
+    addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)} if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)} if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+    addEventListener('resize',fit); fit(); show(i);
+  </script>
+</body>
+</html>

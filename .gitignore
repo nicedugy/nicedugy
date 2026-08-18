@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 검증 리포트 산출물 (로컬 생성물)
+reports/
+
+# 데이터셋(로컬 전용, 커밋 금지)
+data/
+annotations/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.tif
+*.tiff
+
+# OS
+.DS_Store
+Thumbs.db
